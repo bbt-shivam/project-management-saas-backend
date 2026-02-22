@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Repositories\Contracts\Core\Auth\AuthRepositoryInterface;
-use App\Repositories\Eloquent\Core\Auth\AuthRepository;
+use App\Repositories\Contracts\Core\UserRepositoryInterface;
+use App\Repositories\Eloquent\Core\UserRepository;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -14,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            AuthRepositoryInterface::class, AuthRepository::class
+            UserRepositoryInterface::class, UserRepository::class
         );
     }
 

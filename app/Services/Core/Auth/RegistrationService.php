@@ -2,7 +2,7 @@
 
 namespace App\Services\Core\Auth;
 
-use App\Repositories\Contracts\Core\Auth\AuthRepositoryInterface;
+use App\Repositories\Contracts\Core\UserRepositoryInterface;
 use App\Services\Core\Tenant\TenantService;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,11 +13,9 @@ class RegistrationService
      */
     public function __construct(
         protected TenantService $tenantService,
-        protected AuthRepositoryInterface $repo
+        protected UserRepositoryInterface $repo
     )
-    {
-        
-    }
+    {}
 
     public function register(array $data){
         $tenant = $this->tenantService->createTenant($data['company']);
